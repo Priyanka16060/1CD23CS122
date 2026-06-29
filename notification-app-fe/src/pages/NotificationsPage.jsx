@@ -15,16 +15,16 @@ import { NotificationCard } from "../components/NotificationCard";
 import { NotificationFilter } from "../components/NotificationFilter";
 import { useNotifications } from "../hooks/useNotifications";
 
-export function NotificationsPage() {
-  const [filter, setFilter] = useState();
+export default function NotificationsPage() {
+  const [filter, setFilter] = useState("All");
   const [page, setPage] = useState("1");
 
-  const { notifications, totalPages, loading, error } = useNotifications();
+  const { notifications, totalPages, loading, error } = useNotifications(filter, page);
 
   const unreadCount = 2;
 
   const handleFilterChange = (newFilter) => {
-
+    setFilter(newFilter);
   };
 
   const handlePageChange = (_, newPage) => {
@@ -65,8 +65,11 @@ export function NotificationsPage() {
       {loading && !error && notifications.length > 0 && (
         <Stack spacing={1.5}>
           {notifications.map((n) => (
-            <></>
-          ))}
+  <NotificationCard
+    key={n.id}
+    notification={n}
+  />
+))}
         </Stack>
       )}
 
